@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useState } from 'react';
 
+// Отдельный пример, не решение задачника. Для просмотра временно импортировать в App.
 export default function Counter({ step = 1 }) {
   const [count, setCount] = useState(0);
   return (
-    <div className="counter-example">
-      <button type="button" onClick={() => setCount((previous) => previous + step)}>
-        Счётчик: {count}
+    <section>
+      <p>Счётчик: {count}</p>
+      <button type="button" onClick={() => setCount(previous => previous + step)}>
+        Увеличить на {step}
       </button>
-    </div>
+    </section>
   );
 }

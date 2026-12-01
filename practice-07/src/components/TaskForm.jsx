@@ -10,13 +10,11 @@ export default function TaskForm({ categories, initialTask = null, onSave, onCan
   const [draft, setDraft] = useState(() => makeDraft(initialTask, categories));
   const [errors, setErrors] = useState({});
   const [notice, setNotice] = useState("");
-  const [saveError, setSaveError] = useState("");
   const editing = Boolean(initialTask);
 
   function update(field, value) {
     setDraft((previous) => ({ ...previous, [field]: value }));
     setErrors((previous) => ({ ...previous, [field]: "" }));
-    setSaveError("");
     setNotice("");
   }
 
@@ -24,67 +22,61 @@ export default function TaskForm({ categories, initialTask = null, onSave, onCan
     event.preventDefault();
     const result = validateTaskDraft(draft, categories);
     setErrors(result.errors);
-    setSaveError("");
     setNotice("");
     if (!result.valid) return;
-
-    if (!onSave(result.value)) {
-      setSaveError("Не удалось сохранить задачу. Возможно, она уже удалена.");
-      return;
-    }
+    if (!onSave(result.value)) return;
     setDraft(makeDraft(null, categories));
     setErrors({});
     setNotice(editing ? "Изменения сохранены." : "Задача добавлена.");
   }
 
   return (
-    <section className="panel form-panel" aria-labelledby="form-title">
-      <div className="section-heading">
+    <section className="panel" aria-labelledby="editor-heading">
+      <div className="panel-heading">
         <div>
-          <p className="eyebrow">{editing ? "Обнови детали" : "Добавь в план"}</p>
-          <h2 id="form-title">{editing ? "Редактирование" : "Новая задача"}</h2>
+          <h2 id="editor-heading">{editing ? "Редактирование задачи" : "Добавление задачи"}</h2>
+          <p className="muted">{editing ? "Измените данные задачи." : "Идентификатор назначается приложением."}</p>
         </div>
-        <span className="form-mark" aria-hidden="true">{editing ? "✎" : "+"}</span>
       </div>
-      <form className="task-form" noValidate onSubmit={handleSubmit}>
-        <label className="field" htmlFor="task-title">
-          <span>Название</span>
-          <input id="task-title" name="title" type="text" value={draft.title}
-            onChange={(event) => update("title", event.target.value)}
-            placeholder="Например, подготовить отчёт" aria-invalid={Boolean(errors.title)}
-            aria-describedby={errors.title ? "task-title-error" : undefined} autoComplete="off" />
-          {errors.title && <small className="field-error" id="task-title-error">{errors.title}</small>}
-        </label>
-        <div className="task-form__row">
-          <label className="field" htmlFor="task-priority">
-            <span>Приоритет</span>
+      <form onSubmit={handleSubmit} noValidate>
+        <div className="form-grid">
+          <div className="field field-wide">
+            <label htmlFor="task-title">Название</label>
+            <input id="task-title" name="title" type="text" maxLength={100} required value={draft.title}
+              onChange={(event) => update("title", event.target.value)}
+              aria-invalid={Boolean(errors.title)} aria-describedby="task-title-hint task-title-error" />
+            <small id="task-title-hint">От 1 до 100 символов после удаления пробелов по краям.</small>
+            <p id="task-title-error" className="field-error" aria-live="polite">{errors.title}</p>
+          </div>
+
+          <div className="field">
+            <label htmlFor="task-priority">Приоритет</label>
             <select id="task-priority" name="priority" value={draft.priority}
               onChange={(event) => update("priority", event.target.value)}
-              aria-invalid={Boolean(errors.priority)} aria-describedby={errors.priority ? "task-priority-error" : undefined}>
-              <option value="low">Низкий</option>
+              aria-invalid={Boolean(errors.priority)} aria-describedby="task-priority-error">
               <option value="medium">Средний</option>
+              <option value="low">Низкий</option>
               <option value="high">Высокий</option>
             </select>
-            {errors.priority && <small className="field-error" id="task-priority-error">{errors.priority}</small>}
-          </label>
-          <label className="field" htmlFor="task-category">
-            <span>Категория</span>
+            <p id="task-priority-error" className="field-error" aria-live="polite">{errors.priority}</p>
+          </div>
+
+          <div className="field">
+            <label htmlFor="task-category">Категория</label>
             <select id="task-category" name="categoryId" value={draft.categoryId}
               onChange={(event) => update("categoryId", event.target.value)}
-              aria-invalid={Boolean(errors.categoryId)} aria-describedby={errors.categoryId ? "task-category-error" : undefined}>
+              aria-invalid={Boolean(errors.categoryId)} aria-describedby="task-category-error">
               {categories.map((category) => <option key={category.id} value={String(category.id)}>{category.name}</option>)}
             </select>
-            {errors.categoryId && <small className="field-error" id="task-category-error">{errors.categoryId}</small>}
-          </label>
-        </div>
-        <div className="task-form__footer">
-          <span className="form-feedback" role="status" aria-live="polite">{notice}</span>
-          <div className="task-form__buttons">
-            {editing && <button className="button button--quiet" type="button" onClick={onCancel}>Отмена</button>}
-            <button className="button button--primary" type="submit">{editing ? "Сохранить" : "Добавить задачу"}</button>
+            <p id="task-category-error" className="field-error" aria-live="polite">{errors.categoryId}</p>
           </div>
         </div>
-        {saveError && <p className="form-error" role="alert">{saveError}</p>}
+
+        <p className="operation-message" role="status" aria-live="polite">{notice}</p>
+        <div className="form-actions">
+          <button type="submit">{editing ? "Сохранить" : "Добавить задачу"}</button>
+          {editing && <button className="button-secondary" type="button" onClick={onCancel}>Отменить редактирование</button>}
+        </div>
       </form>
     </section>
   );

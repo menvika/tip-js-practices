@@ -1,47 +1,67 @@
-export default function TaskFilters({ filters, categories, onChange, onReset }) {
+import { useState } from "react";
+
+const emptyFilters = { q: "", completed: "", priority: "", categoryId: "" };
+
+export default function TaskFilters({ filters, categories, onApply, onReset }) {
+  const [draft, setDraft] = useState(() => ({ ...filters }));
+
   function update(field, value) {
-    onChange({ ...filters, [field]: value });
+    setDraft((previous) => ({ ...previous, [field]: value }));
+  }
+
+  function handleReset() {
+    setDraft(emptyFilters);
+    onReset();
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    onApply(draft);
   }
 
   return (
-    <section className="panel filters" aria-labelledby="filters-title">
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">Найди нужное</p>
-          <h2 id="filters-title">Фильтры</h2>
+    <section className="panel" aria-labelledby="filters-heading">
+      <h2 id="filters-heading">Фильтры</h2>
+      <form onSubmit={handleSubmit}>
+        <div className="filter-grid">
+          <div className="field field-wide">
+            <label htmlFor="filter-query">Поиск</label>
+            <input id="filter-query" name="q" type="search" maxLength={100} placeholder="Фрагмент названия"
+              value={draft.q} onChange={(event) => update("q", event.target.value)} />
+          </div>
+          <div className="field">
+            <label htmlFor="filter-completed">Статус</label>
+            <select id="filter-completed" name="completed" value={draft.completed}
+              onChange={(event) => update("completed", event.target.value)}>
+              <option value="">Все</option>
+              <option value="false">В работе</option>
+              <option value="true">Выполненные</option>
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="filter-priority">Приоритет</label>
+            <select id="filter-priority" name="priority" value={draft.priority}
+              onChange={(event) => update("priority", event.target.value)}>
+              <option value="">Все</option>
+              <option value="low">Низкий</option>
+              <option value="medium">Средний</option>
+              <option value="high">Высокий</option>
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="filter-category">Категория</label>
+            <select id="filter-category" name="categoryId" value={draft.categoryId}
+              onChange={(event) => update("categoryId", event.target.value)}>
+              <option value="">Все</option>
+              {categories.map((category) => <option key={category.id} value={String(category.id)}>{category.name}</option>)}
+            </select>
+          </div>
         </div>
-        <button className="button button--quiet" type="button" onClick={onReset}>Сбросить</button>
-      </div>
-      <label className="field">
-        <span>Поиск по названию</span>
-        <input type="search" value={filters.q} onChange={(event) => update("q", event.target.value)} placeholder="Например, «проверить»" />
-      </label>
-      <div className="filters__row">
-        <label className="field">
-          <span>Статус</span>
-          <select value={filters.completed} onChange={(event) => update("completed", event.target.value)}>
-            <option value="">Все статусы</option>
-            <option value="false">В работе</option>
-            <option value="true">Выполненные</option>
-          </select>
-        </label>
-        <label className="field">
-          <span>Приоритет</span>
-          <select value={filters.priority} onChange={(event) => update("priority", event.target.value)}>
-            <option value="">Любой приоритет</option>
-            <option value="low">Низкий</option>
-            <option value="medium">Средний</option>
-            <option value="high">Высокий</option>
-          </select>
-        </label>
-        <label className="field">
-          <span>Категория</span>
-          <select value={filters.categoryId} onChange={(event) => update("categoryId", event.target.value)}>
-            <option value="">Все категории</option>
-            {categories.map((category) => <option key={category.id} value={String(category.id)}>{category.name}</option>)}
-          </select>
-        </label>
-      </div>
+        <div className="form-actions">
+          <button type="submit">Применить</button>
+          <button className="button-secondary" type="button" onClick={handleReset}>Сбросить фильтры</button>
+        </div>
+      </form>
     </section>
   );
 }

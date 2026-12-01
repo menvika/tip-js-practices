@@ -4,7 +4,6 @@ import { addTask, getTaskStats, removeTask, selectTasks, toggleTask, updateTask 
 import TaskFilters from "./components/TaskFilters.jsx";
 import TaskForm from "./components/TaskForm.jsx";
 import TaskList from "./components/TaskList.jsx";
-import TaskStats from "./components/TaskStats.jsx";
 import { createInitialFilters } from "./variant.js";
 
 export default function App() {
@@ -22,7 +21,7 @@ export default function App() {
         const nextId = previous.reduce((maximum, task) => Math.max(maximum, task.id), 0) + 1;
         return addTask(previous, value, nextId);
       });
-      setMessage("Новая задача добавлена в список.");
+      setMessage("Задача добавлена.");
       return true;
     }
     if (!tasks.some((task) => task.id === editingId)) return false;
@@ -62,41 +61,17 @@ export default function App() {
   }
 
   return (
-    <main className="app-shell">
-      <header className="hero">
-        <div className="hero__content">
-          <p className="eyebrow eyebrow--light">Практическая работа 07 · React</p>
-          <h1>Дела становятся проще, когда они записаны.</h1>
-          <p className="hero__lead">Собери список, расставь приоритеты и двигайся по одному шагу.</p>
-        </div>
-        <div className="hero__note">
-          <span className="hero__note-icon" aria-hidden="true">✦</span>
-          <span>Данные хранятся в памяти страницы</span>
-        </div>
+    <main className="page">
+      <header className="page-header">
+        <p className="eyebrow">Технологии индустриального программирования / ПР7</p>
+        <h1>Список задач</h1>
       </header>
 
-      <div className="content-grid">
-        <div className="content-main">
-          <TaskStats stats={stats} />
-          <TaskFilters filters={filters} categories={categories} onChange={setFilters} onReset={resetFilters} />
-          <TaskList tasks={visibleTasks} categories={categories} totalTasks={tasks.length}
-            onToggle={handleToggle} onEdit={beginEdit} onDelete={handleDelete} />
-        </div>
-        <aside className="content-aside">
-          <TaskForm key={editingId ?? "new"} categories={categories} initialTask={editingTask}
-            onSave={saveTask} onCancel={cancelEdit} />
-          <p className="app-message" role="status" aria-live="polite">{message}</p>
-          <div className="memory-note">
-            <span className="memory-note__dot" aria-hidden="true" />
-            <p>После обновления страницы исходный набор восстановится. Это ожидаемое поведение ПР7.</p>
-          </div>
-        </aside>
-      </div>
-
-      <footer className="app-footer">
-        <span>Планируй бережно. Выполняй последовательно.</span>
-        <span>Практика 07 · React + Vite</span>
-      </footer>
+      <TaskForm key={editingId ?? "new"} categories={categories} initialTask={editingTask}
+        onSave={saveTask} onCancel={cancelEdit} />
+      <TaskFilters filters={filters} categories={categories} onApply={setFilters} onReset={resetFilters} />
+      <TaskList tasks={visibleTasks} categories={categories} totalTasks={tasks.length} stats={stats}
+        message={message} onToggle={handleToggle} onEdit={beginEdit} onDelete={handleDelete} />
     </main>
   );
 }

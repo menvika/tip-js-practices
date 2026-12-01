@@ -101,7 +101,10 @@ npm test
 
 | Набор | Успешно | Неуспешно | Примечание |
 |---|---|---|---|
-| Модульные | 38 | 0 | ```bash viktoriamensikova@MacBook-Pro-Viktoria practice-09 % npm run check:unit
+| Модульные | 38 | 0 | ниже |
+
+```bash 
+viktoriamensikova@MacBook-Pro-Viktoria practice-09 % npm run check:unit
 > tip-practice-09@1.0.0 check:unit
 > node --test checks/unit.test.js
 
@@ -151,8 +154,11 @@ npm test
 ℹ skipped 0
 ℹ todo 0
 ℹ duration_ms 126.673756
-viktoriamensikova@MacBook-Pro-Viktoria practice-09 % ``` |
-| HTTP | 52 | 0 | ```viktoriamensikova@MacBook-Pro-Viktoria practice-09 % npm run check:api
+viktoriamensikova@MacBook-Pro-Viktoria practice-09 % 
+``` 
+| HTTP | 52 | 0 | ниже |
+```text
+viktoriamensikova@MacBook-Pro-Viktoria practice-09 % npm run check:api
 
 > tip-practice-09@1.0.0 check:api
 > node --test checks/api.test.js

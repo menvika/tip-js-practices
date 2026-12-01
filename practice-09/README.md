@@ -86,10 +86,10 @@ API: http://127.0.0.1:5505/api. Проверка окружения: `/api/healt
 
 | Запрос | Ожидаемые статус и данные | Фактический результат |
 |---|---|---|
-| `GET /api/tasks?completed=false&priority=high&categoryId=2` | 200, id 4 и 34, `meta.total` 2 | *заполнить после запуска* |
-| `GET /api/tasks?completed=false&priority=high&categoryId=2&sort=id` | 400 `INVALID_QUERY` | *заполнить* |
-| `GET /api/tasks/4` | 200, задача с id 4 | *заполнить* |
-| `GET /api/tasks/2` | 404 `TASK_NOT_FOUND` | *заполнить* |
+| `GET /api/tasks?completed=false&priority=high&categoryId=2` | 200, id 4 и 34, `meta.total` 2 | 200; получены задачи 4 и 34, `meta.total` 2, `meta.filters` `{completed:false, priority:"high", categoryId:2, q:""}`. |
+| `GET /api/tasks?completed=false&priority=high&categoryId=2&sort=id` | 400 `INVALID_QUERY` | 400 `INVALID_QUERY`, сообщение «Неизвестный параметр: sort.». |
+| `GET /api/tasks/4` | 200, задача с id 4 | 200, `{"data":{"id":4,"title":"Подготовить модель задач","completed":false,"priority":"high","categoryId":2}}`. |
+| `GET /api/tasks/2` | 404 `TASK_NOT_FOUND` | 404 `TASK_NOT_FOUND`, `details: { id: 2 }`: id 2 отсутствует среди разреженных id. |
 
 ## Автоматические проверки
 
@@ -101,8 +101,7 @@ npm test
 
 | Набор | Успешно | Неуспешно | Примечание |
 |---|---|---|---|
-| Модульные | 38 | 0 | ```viktoriamensikova@MacBook-Pro-Viktoria practice-09 % npm run check:unit
-
+| Модульные | 38 | 0 | ```bash viktoriamensikova@MacBook-Pro-Viktoria practice-09 % npm run check:unit
 > tip-practice-09@1.0.0 check:unit
 > node --test checks/unit.test.js
 

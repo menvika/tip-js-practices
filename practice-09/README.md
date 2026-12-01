@@ -157,7 +157,7 @@ viktoriamensikova@MacBook-Pro-Viktoria practice-09 % npm run check:unit
 viktoriamensikova@MacBook-Pro-Viktoria practice-09 % 
 ``` 
 | HTTP | 52 | 0 | ниже |
-```text
+```bach
 viktoriamensikova@MacBook-Pro-Viktoria practice-09 % npm run check:api
 
 > tip-practice-09@1.0.0 check:api
@@ -223,11 +223,12 @@ viktoriamensikova@MacBook-Pro-Viktoria practice-09 % npm run check:api
 ℹ skipped 0
 ℹ todo 0
 ℹ duration_ms 464.072358
-viktoriamensikova@MacBook-Pro-Viktoria practice-09 % ``` |
+viktoriamensikova@MacBook-Pro-Viktoria practice-09 % 
+``` 
 
 Итог команд вставить из своего терминала:
 
-```text
+```bach
 viktoriamensikova@MacBook-Pro-Viktoria practice-09 % npm test
 
 > tip-practice-09@1.0.0 test

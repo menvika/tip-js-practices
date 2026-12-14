@@ -51,3 +51,18 @@ export function parseFilters(searchParams) {
 
   return { completed, priority, categoryId, q };
 }
+export function validateTaskDraft(body) {
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+    throw new ApiError(400, 'INVALID_BODY', 'Тело запроса должно быть объектом.');
+  }
+
+  if (typeof body.title !== 'string' || body.title.trim().length === 0) {
+    throw new ApiError(400, 'INVALID_BODY', 'Название задачи не должно быть пустым.');
+  }
+
+  if (body.title.trim().length > 100) {
+    throw new ApiError(400, 'INVALID_BODY', 'Название задачи не должно превышать 100 символов.');
+  }
+
+  return { title: body.title.trim() };
+}

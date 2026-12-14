@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { ApiError } from './errors.js';
-import { parsePositiveId, parseFilters } from './validation.js';
+import { parsePositiveId, parseFilters, validateTaskDraft } from './validation.js';
 
 export function createRouter(store) {
   const router = Router({ caseSensitive: true });
@@ -19,20 +19,20 @@ export function createRouter(store) {
     return res.json({ data: tasks, meta: { total: tasks.length, filters } });
   });
 
-  router.get('/tasks/:id', (req, res, next) => {
-    const id = parsePositiveId(req.params.id);
-    if (id === null) {
-      return next(new ApiError(400, 'INVALID_ID', 'Некорректный id задачи.'));
+  router.post('/tasks', (req, res, next) => {
+    try {
+      const draft = validateTaskDraft(req.body);
+      const task = store.createTask(draft.title);
+      return res.status(201).json({ data: task });
+    } catch (error) {
+      return next(error);
     }
-    const task = store.getTask(id);
-    if (task === null) {
-      return next(new ApiError(404, 'TASK_NOT_FOUND', 'Задача не найдена.', { id }));
-    }
-    return res.json({ data: task });
   });
 
   router.all(['/health', '/categories', '/tasks', '/tasks/:id'], (req, res, next) => {
-    res.set('Allow', 'GET, HEAD, OPTIONS');
+    res.set('Allow', req.path === '/tasks'
+      ? 'GET, HEAD, POST, OPTIONS'
+      : 'GET, HEAD, OPTIONS');
     return next(new ApiError(405, 'METHOD_NOT_ALLOWED', 'Метод не поддерживается.'));
   });
 

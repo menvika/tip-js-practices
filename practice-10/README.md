@@ -258,6 +258,9 @@ viktoriamensikova@MacBook-Pro-Viktoria practice-10 % npm test
 ℹ duration_ms 771.028173
 viktoriamensikova@MacBook-Pro-Viktoria practice-10 % 
 ```
+
+| Проверка | Результат |
+|---|---|
 | `npm test` в `practice-08` | 52 успешно, 0 ошибок. |
 ```
 viktoriamensikova@MacBook-Pro-Viktoria practice-08 % npm test
@@ -343,6 +346,9 @@ OK: 14. reset восстанавливает исходный набор
 ℹ duration_ms 1217.833955
 viktoriamensikova@MacBook-Pro-Viktoria practice-08 % 
 ```
+
+| Проверка | Результат |
+|---|---|
 | `npm run build` в `practice-08` | Сборка прошла. |
 ```
 viktoriamensikova@MacBook-Pro-Viktoria practice-08 % npm run build

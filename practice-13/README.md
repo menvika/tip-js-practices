@@ -47,7 +47,7 @@
 | Ошибка reset оставляет транзакцию/клиент незакрытыми       | Unit                    | Ошибка scripted client, ROLLBACK и release | Пройдено                                  |
 | Ответ API раскрывает SQLSTATE или внутренние детали        | HTTP integration        | Ошибки 23503 и 08006                       | Пройдено                                  |
 | Задачу удаляют между GET и PATCH                           | HTTP integration        | Вариант 8, ожидание 404                    | Пройдено                                  |
-| Данные сохраняются в реальной PostgreSQL после перезапуска | DB integration          | `npm run test:db`                          | Выполнено  |
+| Данные сохраняются в реальной PostgreSQL после перезапуска | DB integration          | `npm run test:db`                          | Пройдено  |
 
 ## Вариант 8 и контрольная мутация
 
